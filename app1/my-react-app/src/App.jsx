@@ -18,7 +18,7 @@ function App() {
     const [stats, setStats] = useState({});
 
     const loadResults = async () => {
-        const res = await fetch("http://localhost:3000/results", {
+        const res = await fetch("https://technikiprojekt-1.onrender.com/results", {
             headers: {
                 Authorization: `Bearer ${localStorage.getItem("token")}`,
             },
@@ -47,7 +47,7 @@ function App() {
 
     const handleSubmit = async (type) => {
         try {
-            const res = await fetch(`http://localhost:3000/${type}`, {
+            const res = await fetch(`https://technikiprojekt-1.onrender.com/${type}`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ username, password }),
@@ -67,7 +67,7 @@ function App() {
     };
 
     const handleDelete = async () => {
-        const res = await fetch("http://localhost:3000/games-delete", {
+        const res = await fetch("https://technikiprojekt-1.onrender.com/games-delete", {
             method: "DELETE",
             headers: {
                 Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -110,7 +110,7 @@ function App() {
 
         for (let [a, b, c] of lines) {
             if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-                fetch("http://localhost:3000/games", {
+                fetch("https://technikiprojekt-1.onrender.com/games", {
                     method: "POST",
                     headers: { "Content-Type": "application/json", Authorization: `Bearer ${localStorage.getItem("token")}`, },
                     body: JSON.stringify({ winner: board[a]}),
@@ -120,7 +120,7 @@ function App() {
         }
 
         if (board.every((cell) => cell !== null)) {
-            fetch("http://localhost:3000/games", {
+            fetch("https://technikiprojekt-1.onrender.com/games", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -137,10 +137,10 @@ function App() {
 
     return (
         <>
-        <div className="absolute inset-0 flex flex-col items-center justify-center" >
-            <link href=
-                      "https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"
-                  rel="stylesheet"/>
+            <div className="absolute inset-0 flex flex-col items-center justify-center" >
+                <link href=
+                          "https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css"
+                      rel="stylesheet"/>
 
                 <div className="grid grid-cols-3 gap-2">
                     {board.map((value, index) => (
@@ -159,94 +159,94 @@ function App() {
                         </button>
                     ))}
                 </div>
-            <div className="text-center">
+                <div className="text-center">
 
-                <button
-                    onClick={resetGame}
-                    className="mt-4 px-4 py-2 bg-gray-600 text-white rounded-xl shadow hover:bg-gray-700"
-                >
-                    Reset Game
-                </button>
-                <div>
-                    {winner
-                        ? `Winner: ${winner}`
-                        : board.every(Boolean)
-                            ? "It's a draw!"
-                            : `Next player: ${isXNext ? "X" : "O"}`}
-                    <br></br>
+                    <button
+                        onClick={resetGame}
+                        className="mt-4 px-4 py-2 bg-gray-600 text-white rounded-xl shadow hover:bg-gray-700"
+                    >
+                        Reset Game
+                    </button>
+                    <div>
+                        {winner
+                            ? `Winner: ${winner}`
+                            : board.every(Boolean)
+                                ? "It's a draw!"
+                                : `Next player: ${isXNext ? "X" : "O"}`}
+                        <br></br>
 
-                    <button className="mt-4 px-4 py-2 bg-gray-600 text-white rounded-xl shadow hover:bg-gray-700" onClick={loadResults}>Load results</button>
+                        <button className="mt-4 px-4 py-2 bg-gray-600 text-white rounded-xl shadow hover:bg-gray-700" onClick={loadResults}>Load results</button>
 
-                    <p>X wins: {stats.X ?? 0}</p>
-                    <p>O wins: {stats.O ?? 0}</p>
-                    <p>Draws: {stats.D ?? 0}</p>
+                        <p>X wins: {stats.X ?? 0}</p>
+                        <p>O wins: {stats.O ?? 0}</p>
+                        <p>Draws: {stats.D ?? 0}</p>
                     </div>
                 </div>
 
-                </div>
-    <button
-        className="fixed top-4 right-4 bg-gray-600 text-white px-4 py-2 rounded shadow hover:bg-gray-700 z-50"
-        onClick={() => setOpen(!open)}
-    >
-        {loggedUsername != "" ? loggedUsername + "(" + getUserRole() + ")" : "Niezalogowany"}
-    </button>
+            </div>
+            <button
+                className="fixed top-4 right-4 bg-gray-600 text-white px-4 py-2 rounded shadow hover:bg-gray-700 z-50"
+                onClick={() => setOpen(!open)}
+            >
+                {loggedUsername != "" ? loggedUsername + "(" + getUserRole() + ")" : "Niezalogowany"}
+            </button>
 
             {open &&
-    <div
-        className={`fixed top-16 right-4 bg-white border shadow-lg rounded p-4 w-64 transition-transform duration-300 z-40 ${
-            open ? "translate-x-0" : "translate-x-full"
-        }`}
-    >
-        <h2 className="text-lg font-bold mb-2">Login / Register</h2>
-        <input
-            type="text"
-            id="username"
-            placeholder="Username"
-            className="w-full border rounded px-2 py-1 mb-2"
-            value={username}
-            onChange={(e) => setUsername(e.target.value)}
-        />
-        <input
-            type="password"
-            id="password"
-            placeholder="Password"
-            className="w-full border rounded px-2 py-1 mb-2"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-        />
-        {loggedUsername == "" ?
-        <div className="flex justify-between">
-            <button
-                className="bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-600"
-                onClick={() => handleSubmit("register")}
-            >
-                Register
-            </button>
-            <button
-                className="bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-600"
-                onClick={() => handleSubmit("login")}
-            >
-                Login
-            </button>
-        </div>
-            :
-        <div className="flex justify-center">
-        <button
-            className="bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-600"
-            onClick={() => handleLogout()}
-        >
-            Logout
-        </button>
-        </div>
-        }
-        {message && <p className="mt-2 text-sm text-red-500">{message}</p>}
-    </div>
+                <div
+                    className={`fixed top-16 right-4 bg-white border shadow-lg rounded p-4 w-64 transition-transform duration-300 z-40 ${
+                        open ? "translate-x-0" : "translate-x-full"
+                    }`}
+                >
+                    <h2 className="text-lg font-bold mb-2">Login / Register</h2>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Username"
+                        className="w-full border rounded px-2 py-1 mb-2"
+                        value={username}
+                        onChange={(e) => setUsername(e.target.value)}
+                    />
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Password"
+                        className="w-full border rounded px-2 py-1 mb-2"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                    {loggedUsername == "" ?
+                        <div className="flex justify-between">
+                            <button
+                                className="bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-600"
+                                onClick={() => handleSubmit("register")}
+                            >
+                                Register
+                            </button>
+                            <button
+                                className="bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-600"
+                                onClick={() => handleSubmit("login")}
+                            >
+                                Login
+                            </button>
+                        </div>
+                        :
+                        <div className="flex justify-center">
+                            <button
+                                className="bg-gray-500 text-white px-3 py-1 rounded hover:bg-gray-600"
+                                onClick={() => handleLogout()}
+                            >
+                                Logout
+                            </button>
+                        </div>
+                    }
+                    {message && <p className="mt-2 text-sm text-red-500">{message}</p>}
+                </div>
             }
 
             {getUserRole() === "admin" && (
                 <button className="fixed top-4 right-40 bg-gray-600 text-white px-4 py-2 rounded shadow hover:bg-gray-700 z-50" onClick={() => handleDelete()}>Wyczyść wyniki</button>
             )}
-            </>
+        </>
     );
 }
 
